@@ -1,0 +1,55 @@
+Backend: omp | Logical Cores: 10 | Student: 230103380
+
+=== TASK 1 ===
+  buggy run  1: lost counts =   3055074 | max |hist - ref| = 48288
+  buggy run  2: lost counts =   3051295 | max |hist - ref| = 48149
+  buggy run  3: lost counts =   3059302 | max |hist - ref| = 48205
+  buggy run  4: lost counts =   3058193 | max |hist - ref| = 48186
+  buggy run  5: lost counts =   3049998 | max |hist - ref| = 48120
+  buggy run  6: lost counts =   3035702 | max |hist - ref| = 47840
+  buggy run  7: lost counts =   3059279 | max |hist - ref| = 48267
+  buggy run  8: lost counts =   3034967 | max |hist - ref| = 47939
+  buggy run  9: lost counts =   3059365 | max |hist - ref| = 48262
+  buggy run 10: lost counts =   3056815 | max |hist - ref| = 48187
+  total lost over 10 runs = 30519990 | worst discrepancy = 48288
+  safe_hist_omp @ 1 thr:     2.75 ms | worker_hits = [4119808]
+  safe_hist_omp @ 2 thr:     1.43 ms | worker_hits = [2059904, 2059904]
+  safe_hist_omp @ 4 thr:     0.98 ms | worker_hits = [1029952, 1029952, 1029952, 1029952]
+  safe_hist_omp @ 8 thr:     1.08 ms | worker_hits = [514976, 514976, 514976, 514976, 514976, 514976, 514976, 514976]
+  OK: safe_hist_omp is bit-identical for 1, 2, 4, 8 threads
+
+=== TASK 2 ===
+  ITERS_T2 = 39,970,000 | PAD_STRIDE = 8 int64 slots = 64 bytes
+  1 thr | unpadded   0.039 s | padded   0.039 s | speedup padded/unpadded =  1.01x
+  2 thr | unpadded   0.039 s | padded   0.039 s | speedup padded/unpadded =  0.99x
+  4 thr | unpadded   0.044 s | padded   0.044 s | speedup padded/unpadded =  1.00x
+  8 thr | unpadded   0.045 s | padded   0.045 s | speedup padded/unpadded =  1.00x
+  Speedup ratio at 8 threads (unpadded / padded) = 1.00x
+  OK: element-wise equality for all thread counts
+
+=== TASK 3 ===
+  ROWS_T3 = 15664 | SKEW_MOD = 41 | total work = 9,085,410
+  1 thr | static     32.7 ms (imb 1.0000) | balanced     32.8 ms (imb 1.0000) | max diff 0.00e+00
+  2 thr | static     18.8 ms (imb 1.0001) | balanced     16.7 ms (imb 1.0014) | max diff 0.00e+00
+  4 thr | static     10.2 ms (imb 1.0012) | balanced      8.9 ms (imb 1.0035) | max diff 0.00e+00
+  8 thr | static      8.0 ms (imb 1.0027) | balanced      7.6 ms (imb 1.0064) | max diff 0.00e+00
+  Load Imbalance @8 threads: static = 1.0027x | balanced = 1.0064x
+  ops/thread static   = [1136209, 1133801, 1136842, 1135697, 1135696, 1134461, 1136215, 1136489]
+  ops/thread balanced = [1132045, 1133515, 1133065, 1135313, 1136807, 1137203, 1139298, 1138164]
+
+=== TASK 4 ===
+  Grid 384x512 | omega = 1.735 | sweeps = 600
+  1 thr |   0.084 s | speedup  1.00x | max_delta(last) 5.108e-02 | max_abs_diff vs 1 thr 0.00e+00
+  2 thr |   0.059 s | speedup  1.42x | max_delta(last) 5.108e-02 | max_abs_diff vs 1 thr 0.00e+00
+  4 thr |   0.046 s | speedup  1.84x | max_delta(last) 5.108e-02 | max_abs_diff vs 1 thr 0.00e+00
+  8 thr |   0.070 s | speedup  1.20x | max_delta(last) 5.108e-02 | max_abs_diff vs 1 thr 0.00e+00
+
+=== OPENMP PYTHON LAB VERIFICATION BUNDLE ===
+{
+  "instructor": "Instructor - Sufyan bin Uzayr",
+  "student_name": "Uali Madiyar",
+  "student_id": 230103380,
+  "omp_layer": "omp",
+  "cpu_cores": 10,
+  "verification_digest": "B028F03C0E4548739931"
+}
